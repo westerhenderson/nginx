@@ -1,5 +1,5 @@
 # Start with the official Nginx image
-FROM nginx:stable-alpine
+FROM us-central1-docker.pkg.dev/true-shoreline-429816-p2/mne-build/nginx:stable-alpine
 
 # Ensure the www-data group and user exist
 RUN getent group www-data || addgroup -g 82 -S www-data \

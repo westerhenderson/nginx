@@ -1,0 +1,19 @@
+logsBucket: gs://mne-log-bucket
+steps:
+  # Step 1: Build the Docker image.
+  - name: 'gcr.io/cloud-builders/docker'
+    args: [
+      'build',
+      '-t', 'us-central1-docker.pkg.dev/true-shoreline-429816-p2/mne-build/nginx:$SHORT_SHA',
+      '.'
+    ]
+
+  # Step 2: Push the Docker image to Artifact Registry.
+  - name: 'gcr.io/cloud-builders/docker'
+    args: [
+      'push',
+      'us-central1-docker.pkg.dev/true-shoreline-429816-p2/mne-build/nginx:$SHORT_SHA'
+    ]
+
+# Specify a custom service account to run the build:
+serviceAccount: mne-custom-cloud-build-service@true-shoreline-429816-p2.iam.gserviceaccount.com
