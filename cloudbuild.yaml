@@ -14,6 +14,6 @@ steps:
       'push',
       'us-central1-docker.pkg.dev/true-shoreline-429816-p2/mne-build/nginx:$SHORT_SHA'
     ]
-
+ 
 # Specify a custom service account to run the build:
 serviceAccount: mne-custom-cloud-build-service@true-shoreline-429816-p2.iam.gserviceaccount.com
