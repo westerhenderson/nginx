@@ -17,3 +17,7 @@ steps:
  
 # Specify a custom service account to run the build:
 serviceAccount: mne-custom-cloud-build-service@true-shoreline-429816-p2.iam.gserviceaccount.com
+
+substitutions:
+  _NEW_TAG: "$SHORT_SHA"  # This should be your unique image tag.
+  PROJECT_ID: "true-shoreline-429816-p2"
