@@ -1,4 +1,4 @@
-# Start with the official Nginx image - build 101
+# Start with the official Nginx image - build 102
 FROM us-central1-docker.pkg.dev/true-shoreline-429816-p2/mne-build/nginx:stable-alpine
 
 # Ensure the www-data group and user exist
