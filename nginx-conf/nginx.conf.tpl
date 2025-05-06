@@ -55,7 +55,7 @@ http {
 
     # Define upstream for PHP-FPM
     upstream php-fpm {
-        server mnedrupal:9000;
+        server ${PHP_FPM_HOST}:${PHP_FPM_PORT};
     }
 
     # Include site-specific server blocks
