@@ -13,7 +13,7 @@ RUN mkdir -p /etc/nginx
 RUN mkdir -p /etc/nginx/conf.d
 
 # Copy the custom Nginx configuration files
-COPY ./nginx-conf/nginx.conf.tpl /etc/nginx/nginx.conf
+COPY ./nginx-conf/nginx.conf.tpl /etc/nginx/nginx.conf.tpl
 COPY ./nginx-conf/conf.d/default.conf /etc/nginx/conf.d/default.conf
 
 # Copy the mime.types file
