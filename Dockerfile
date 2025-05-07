@@ -11,21 +11,13 @@ COPY nginx-conf/conf.d/default.conf /etc/nginx/conf.d/default.conf
 COPY nginx-conf/mime.types          /etc/nginx/mime.types
 COPY nginx-conf/fastcgi_params      /etc/nginx/fastcgi_params
 
-# Set ownership for Nginx directories
-RUN chown -R www-data:www-data /etc/nginx && chmod -R 755 /etc/nginx \
-    && chown -R www-data:www-data /etc/nginx && chmod -R 755 /etc/nginx/conf.d
-
-WORKDIR /opt/
-
-# Ensure necessary directories exist and create symbolic link
-RUN mkdir -p /opt/drupal/web/sites/default/files/media && \
-    ln -sfn /opt/drupal/web/themes/custom/hprc/images /opt/drupal/web/sites/default/files/media && \
-    chown -R nginx:nginx /opt/drupal/web/sites/default/files && \
-    chmod -R 755 /opt/drupal/web/sites/default/files
-
 # Copy and mark the entrypoint
 COPY entrypoint.sh /usr/local/bin/entrypoint.sh
 RUN chmod +x /usr/local/bin/entrypoint.sh
+
+# Make sure Nginx can read its own configs
+RUN chown -R www-data:www-data /etc/nginx \
+ && chmod -R 755 /etc/nginx
 
 # Expose web port
 EXPOSE 80
