@@ -1,6 +1,9 @@
 # Start FROM the base Nginx image build 156
 FROM us-central1-docker.pkg.dev/true-shoreline-429816-p2/mne-build/nginx:stable-alpine
 
+# Installing apk packages
+RUN apk update && apk add --no-cache busybox-extras nano bash
+
 # Ensure the www-data user exists
 RUN addgroup -g 82 -S www-data || true \
   && adduser -u 82 -D -S -G www-data www-data || true
