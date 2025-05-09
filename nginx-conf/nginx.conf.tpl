@@ -1,5 +1,5 @@
 # Global Nginx settings
-error_log /var/log/nginx/interact_err.log;
+error_log /var/log/nginx/global-nginx_err.log debug;
 pid /var/run/nginx.pid;
 
 # Event settings
