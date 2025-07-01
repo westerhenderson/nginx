@@ -58,6 +58,6 @@ http {
         server ${PHP_FPM_HOST}:${PHP_FPM_PORT};
     }
 
-    # Include site-specific server blocks
+    # Include site-specific server block
     include /etc/nginx/conf.d/*.conf;
 }
