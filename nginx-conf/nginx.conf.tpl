@@ -56,7 +56,7 @@ http {
     # Define upstream for PHP-FPM
     upstream php-fpm {
         # server ${PHP_FPM_HOST}:${PHP_FPM_PORT};
-        server drupal:9000;
+        server ${DRUPAL_IP}:9000;
     }
 
     # Include site-specific server block
