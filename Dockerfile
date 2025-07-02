@@ -14,6 +14,11 @@ COPY nginx-conf/conf.d/default.conf /etc/nginx/conf.d/default.conf
 COPY nginx-conf/mime.types          /etc/nginx/mime.types
 COPY nginx-conf/fastcgi_params      /etc/nginx/fastcgi_params
 
+# Ensure Nginx log directory exists and is properly owned
+RUN mkdir -p /var/log/nginx && \
+    chown -R root:root /var/log/nginx && \
+    chmod 755 /var/log/nginx
+    
 # Copy and mark the entrypoint
 COPY entrypoint.sh /usr/local/bin/entrypoint.sh
 RUN chmod +x /usr/local/bin/entrypoint.sh
