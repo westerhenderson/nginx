@@ -1,4 +1,4 @@
-# Start FROM the base Nginx image build 161
+# Start FROM the base Nginx image build 162
 FROM us-central1-docker.pkg.dev/true-shoreline-429816-p2/mne-build/nginx:stable-alpine
 
 # Installing apk packages
@@ -18,7 +18,7 @@ COPY nginx-conf/fastcgi_params      /etc/nginx/fastcgi_params
 RUN mkdir -p /var/log/nginx && \
     chown -R root:root /var/log/nginx && \
     chmod 755 /var/log/nginx
-    
+
 # Copy and mark the entrypoint
 COPY entrypoint.sh /usr/local/bin/entrypoint.sh
 RUN chmod +x /usr/local/bin/entrypoint.sh
