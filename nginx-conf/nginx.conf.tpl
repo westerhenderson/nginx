@@ -55,8 +55,7 @@ http {
 
     # Define upstream for PHP-FPM
     upstream php-fpm {
-        # server ${PHP_FPM_HOST}:${PHP_FPM_PORT};
-        server 127.0.0.1:9000;
+        server ${PHP_FPM_HOST}:${PHP_FPM_PORT};
     }
 
     # Include site-specific server block
