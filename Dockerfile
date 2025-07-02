@@ -9,7 +9,7 @@ RUN addgroup -g 82 -S www-data || true \
   && adduser -u 82 -D -S -G www-data www-data || true
 
 # Copy in the templated config and static snippets
-COPY nginx-conf/nginx.conf.tpl      /etc/nginx/nginx.conf
+COPY nginx-conf/nginx.conf.tpl      /etc/nginx/nginx.conf.tpl
 COPY nginx-conf/conf.d/default.conf /etc/nginx/conf.d/default.conf
 COPY nginx-conf/mime.types          /etc/nginx/mime.types
 COPY nginx-conf/fastcgi_params      /etc/nginx/fastcgi_params
